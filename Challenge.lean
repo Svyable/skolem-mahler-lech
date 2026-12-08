@@ -23,17 +23,17 @@ public import Mathlib
 namespace SkolemMahlerLech
 
 /-- One companion step of the recurrence state vector. -/
-def recStep (N : ℕ) (c : Fin N → ℤ) (s : Fin N → ℤ) : Fin N → ℤ :=
+public def recStep (N : ℕ) (c : Fin N → ℤ) (s : Fin N → ℤ) : Fin N → ℤ :=
   fun j => if h : j.val + 1 < N then s ⟨j.val + 1, h⟩ else ∑ i : Fin N, c i * s (Fin.rev i)
 
 /-- The k-th term of the recurrence, read off the first component of the
     iterated state vector. -/
-def recSeq (N : ℕ) (c u0 : Fin N → ℤ) (k : ℕ) : ℤ :=
+public def recSeq (N : ℕ) (c u0 : Fin N → ℤ) (k : ℕ) : ℤ :=
   if h : 0 < N then (recStep N c)^[k] u0 ⟨0, h⟩ else 0
 
 /-- The k-th term of the integer linear recurrence with coefficient list `c`
     and initial-value list `u0`. -/
-def recSeqList (c u0 : List ℤ) (k : ℕ) : ℤ :=
+public def recSeqList (c u0 : List ℤ) (k : ℕ) : ℤ :=
   recSeq c.length (fun i => c.get i) (fun i => u0.getD i 0) k
 
 /-- Skolem–Mahler–Lech (existential form). The zero set of an integer linear
@@ -42,7 +42,7 @@ def recSeqList (c u0 : List ℤ) (k : ℕ) : ℤ :=
     numbers, Lech over fields of characteristic 0. No computability claim:
     the finite exceptional set is not known to be computable (that would decide
     the Skolem problem, which is open). -/
-theorem skolem_mahler_lech (c u0 : List ℤ) :
+public theorem skolem_mahler_lech (c u0 : List ℤ) :
     ∃ (F : List ℕ) (APs : List (ℕ × ℕ)), ∀ k : ℕ,
       recSeqList c u0 k = 0 ↔
         k ∈ F ∨ ∃ p ∈ APs, p.1 ≤ k ∧ k % p.2 = p.1 % p.2 := by
