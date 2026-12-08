@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "definition_names": [
+    "SkolemMahlerLech.recStep",
+    "SkolemMahlerLech.recSeq",
+    "SkolemMahlerLech.recSeqList"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SkolemMahlerLech.skolem_mahler_lech"
+  ]
+}
