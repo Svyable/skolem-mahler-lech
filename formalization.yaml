@@ -58,13 +58,57 @@ sources:
     note: "Statements only (41 sorries, no proofs). This entry restates the SkolemZeroSet conjunct in existential form; the file's computable version is open and is NOT claimed here."
     author_endorsement: "n/a"
 
-formalization:
-  toolchain: "leanprover/lean4:v4.35.0-rc2"
-  status: "in-progress"
+status:
+  scope: >-
+    SCAFFOLD ONLY — do not submit. Challenge states the existential SML;
+    Solution has the first lemma (Mahler expansion, pure algebra) plus
+    sorry-marked TODOs for the analyticity criterion, Strassman, and
+    assembly. First lemma to certify: mahler_expansion_subseq. Hardest
+    step: Strassman's theorem (absent from Mathlib). The Alpöge file's
+    computable SkolemZeroSet version is OPEN and is NOT shipped here —
+    existential form only. Toolchain leanprover/lean4:v4.35.0-rc2,
+    mathlib rev 065356127b1dc0016f66b7283ce0ce2c4055aa55 (2026-09-16,
+    the rc2 toolchain-bump commit).
   sorry_count: 4
-  note: >-
-    Scaffold only. Challenge states the existential SML; Solution has the first
-    lemma (Mahler expansion, pure algebra) plus sorry-marked TODOs for the
-    analyticity criterion, Strassman, and assembly. First lemma to certify:
-    mahler_expansion_subseq. Hardest step: Strassman's theorem (absent from
-    Mathlib).
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude"]
+      framework: "AI-assisted Lean development"
+      tool_setup: "n/a"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Scaffold only; no proof work claimed."
+
+fidelity:
+  divergences: >-
+    Existential restatement of the Alpöge SkolemZeroSet conjunct: the zero
+    set IS a finite set plus finitely many arithmetic progressions, with
+    no computability claim. The file's computable version would imply
+    decidability of the Skolem problem (famously open) and must never
+    ship as stated. See LEARN.md §2.
+
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "No external review asserted. Nothing is proved; no submission claimed."
+
+alignment:
+  namespace: "SkolemMahlerLech"
+  statements:
+    - source: "Skolem–Mahler–Lech, existential form (this repo)"
+      lean: "SkolemMahlerLech.skolem_mahler_lech"
+      module: "Challenge"
+      status: "in-progress"
+      note: "Target theorem; sorry-marked TODO in Challenge. Shippable target is existential SML only."
+
+acknowledgements: >-
+  Skolem, Mahler and Lech for the theorem; Alpöge for the statements
+  release; Mathlib; the Palomar starter template.

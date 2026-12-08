@@ -20,6 +20,8 @@ module
 
 public import Mathlib
 
+@[expose] public section
+
 namespace SkolemMahlerLech
 
 /-- One companion step of the recurrence state vector. -/

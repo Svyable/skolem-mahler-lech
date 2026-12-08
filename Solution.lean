@@ -11,6 +11,7 @@
 module
 
 public import Mathlib
+public import Challenge
 
 open Matrix Finset
 
