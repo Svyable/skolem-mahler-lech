@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT — do not submit. Learn-and-scaffold only; nothing here is proved yet.
+version: "v0.4"
+
+project:
+  name: "Skolem–Mahler–Lech: zero sets of integer linear recurrences are finite sets plus finitely many arithmetic progressions"
+  description: >-
+    Source-based Lean formalization of the classical Skolem–Mahler–Lech theorem
+    (existential form): the zero set of an integer linear recurrence is a finite
+    set together with finitely many arithmetic progressions. The proof is the
+    standard p-adic one — companion matrix, Mahler expansion of subsequences,
+    Mahler analyticity criterion, Strassman's theorem. IMPORTANT SCOPE NOTE: this
+    entry targets the EXISTENTIAL theorem only. The Alpöge release's
+    `SkolemZeroSet` conjunct demands a COMPUTABLE function returning the exact
+    finite set and progressions; that version implies decidability of the Skolem
+    problem, which is famously open, so it is not shipped here. See LEARN.md §2.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.NT", "math.LO"]
+  msc2020: ["11B37", "11S80", "03D15"]
+
+sources:
+  - title: "Skolem–Mahler–Lech theorem"
+    authors: ["Thoralf Skolem", "Kurt Mahler", "Christer Lech"]
+    id: "https://en.wikipedia.org/wiki/Skolem%E2%80%93Mahler%E2%80%93Lech_theorem"
+    type: "web page"
+    location: "https://en.wikipedia.org/wiki/Skolem%E2%80%93Mahler%E2%80%93Lech_theorem"
+    relationship: "formalizes"
+    note: "Classical theorem (Skolem 1934 over ℚ; Mahler over algebraic numbers; Lech over characteristic 0). Existential form only — see scope note above."
+    author_endorsement: "n/a"
+  - title: "A trailer for p-adic analysis, second half: Mahler coefficients"
+    authors: ["Evan Chen"]
+    id: "https://blog.evanchen.cc/p-adic-2/"
+    type: "web page"
+    location: "https://blog.evanchen.cc/p-adic-2/"
+    relationship: "background"
+    note: "Standard p-adic proof via Mahler's theorem and Strassman, after Schikhof, Ultrametric Calculus."
+    author_endorsement: "n/a"
+  - title: "On the set of zero coefficients of a function satisfying a linear differential equation"
+    authors: ["Jason P. Bell", "Stanley N. Burris", "Karen Yeats"]
+    id: "arXiv:1105.6078"
+    type: "preprint"
+    location: "https://arxiv.org/abs/1105.6078"
+    relationship: "background"
+    note: "Theorem 1.1 states SML; history: Skolem [1934], Mahler, Lech; all known proofs use p-adic methods."
+    author_endorsement: "n/a"
+  - title: "SkolemProblem statements-only release (Alpöge)"
+    authors: ["Levent Alpöge"]
+    id: "https://alpo.ge/statements_only.tar.gz"
+    type: "web page"
+    location: "https://alpo.ge/statements_only.tar.gz"
+    relationship: "background"
+    note: "Statements only (41 sorries, no proofs). This entry restates the SkolemZeroSet conjunct in existential form; the file's computable version is open and is NOT claimed here."
+    author_endorsement: "n/a"
+
+formalization:
+  toolchain: "leanprover/lean4:v4.35.0-rc2"
+  status: "in-progress"
+  sorry_count: 4
+  note: >-
+    Scaffold only. Challenge states the existential SML; Solution has the first
+    lemma (Mahler expansion, pure algebra) plus sorry-marked TODOs for the
+    analyticity criterion, Strassman, and assembly. First lemma to certify:
+    mahler_expansion_subseq. Hardest step: Strassman's theorem (absent from
+    Mathlib).
